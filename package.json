@@ -1,0 +1,30 @@
+{
+  "name": "wanlok-twilio-cli",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "devDependencies": {
+    "@twilio-labs/serverless-runtime-types": "^4.0.1",
+    "dotenv-cli": "^11.0.0",
+    "typescript": "^6.0.3"
+  },
+  "scripts": {
+    "profile": "twilio profiles:list",
+    "profile:add:a": "dotenv -e .env.a -- sh -c 'twilio profiles:create $ACCOUNT_SID --auth-token $AUTH_TOKEN --profile a --force'",
+    "profile:add:b": "dotenv -e .env.b -- sh -c 'twilio profiles:create $ACCOUNT_SID --auth-token $AUTH_TOKEN --profile b --force'",
+    "profile:add:c": "dotenv -e .env.c -- sh -c 'twilio profiles:create $ACCOUNT_SID --auth-token $AUTH_TOKEN --profile c --force'",
+    "profile:add": "npm run profile:add:a && npm run profile:add:b && npm run profile:add:c",
+    "profile:remove:a": "twilio profiles:use a && yes | twilio profiles:remove a",
+    "profile:remove:b": "twilio profiles:use b && yes | twilio profiles:remove b",
+    "profile:remove:c": "twilio profiles:use c && yes | twilio profiles:remove c",
+    "profile:remove": "npm run profile:remove:a && npm run profile:remove:b && npm run profile:remove:c",
+    "deploy:a": "tsc && rm -f .twiliodeployinfo && twilio serverless:deploy --profile a --service-name wanlok-twilio-cli-a --production --env .env.a",
+    "deploy:b": "tsc && rm -f .twiliodeployinfo && twilio serverless:deploy --profile b --service-name wanlok-twilio-cli-b --production --env .env.b",
+    "deploy:c": "tsc && rm -f .twiliodeployinfo && twilio serverless:deploy --profile c --service-name wanlok-twilio-cli-c --production --env .env.c",
+    "deploy": "npm run deploy:a && npm run deploy:b && npm run deploy:c",
+    "destroy:a": "twilio api:serverless:v1:services:remove --sid wanlok-twilio-cli-a --profile a",
+    "destroy:b": "twilio api:serverless:v1:services:remove --sid wanlok-twilio-cli-b --profile b",
+    "destroy:c": "twilio api:serverless:v1:services:remove --sid wanlok-twilio-cli-c --profile c",
+    "destroy": "npm run destroy:a && npm run destroy:b && npm run destroy:c"
+  }
+}
